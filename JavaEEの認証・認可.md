@@ -63,6 +63,33 @@ web.xmlで行う
     <role-name>*</role-name>
 </security-role>
 ```
+
+# 補足：JBoss（WildFly）でのRealm設定
+## 2種類のセキュリティ
+### Elytron
+主流の方法（メリットはまだ調べてない）
+[Configure an Elytron JDBC Realm on WildFly](http://www.mastertheboss.com/jboss-server/jboss-security/configure-an-elytron-jdbc-realm-on-wildfly-11)
+
+### Legacy
+従来の方法
+[JBoss Community Archive](https://developer.jboss.org/thread/239020)
+
 ### 参考
 [TECHSCORE](https://www.techscore.com/tech/Java/JavaEE/Servlet/10/)
+[Hishidama](https://www.ne.jp/asahi/hishidama/home/tech/java/j2ee/web_xml.html)
 
+## APサーバで設定したRealmとWebアプリの紐づけ
+jboss-web.xmlで行う
+
+例
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-web xmlns="http://www.jboss.com/xml/ns/javaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.jboss.com/xml/ns/javaee http://www.jboss.org/schema/jbossas/jboss-web_8_0.xsd"
+    version="8.0">
+
+    <security-domain>jaspitest</security-domain>
+</jboss-web>
+
+```
