@@ -1,5 +1,7 @@
 # 概要
 JavaEEのCDIを使い、MyBatisでDBアクセスを行う
+
+# 実装方法
 1. MyBatisのSQLセッションインスタンスを生成する、Procedureクラスを作成する
 1. DAOでSQLセッションをCDIにより注入し、Mapperインターフェースを通してDBアクセスする
 
