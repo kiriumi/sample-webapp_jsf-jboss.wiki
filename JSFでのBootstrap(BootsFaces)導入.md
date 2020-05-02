@@ -22,4 +22,5 @@ xmlns:b="http://bootsfaces.net/ui"
 ```
 
 [BootsFacesの導入方法](https://qiita.com/sugarless_morris/items/8608d56840eaff312453)
+
 [公式](https://showcase.bootsfaces.net/layout/themes.jsf)
