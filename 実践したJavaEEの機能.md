@@ -1,13 +1,14 @@
 # Security API
-
-
 ## Authentication Mechanism
-* どんな認証方法をするか決める
+* どの認証を使うか決める（窓口をどれにするか）
+e.g. Basic認証／フォーム認証／カスタムフォーム認証など
 
-Identity Store
+## Identity Store
+* どのようにして認証するか決める
+e.g. LDAP／DB／SSOなど
 
-### SecurityContext
-* 認証・認可情報（PrincipalやRole）を保持しているオブジェクト
+## SecurityContext
+* Identity Storeで設定した認証・認可情報（PrincipalやRole）を保持しているオブジェクト
 * コレを使い、認証・認可情報を取得する
 
 ### 参考
