@@ -1,20 +1,38 @@
-# 目的
-* JavaEEが用意している、認証認可の機能
+# 概要
+* JavaEEが用意している、アクセス制限（認証・認可）をするための機能
 * web.xmlを使い設定する
 ※～JavaEE7は、RealmはAPサーバで管理する
 ※JavaEE8のSecurity APIでJavaソース上でRealmを定義できるようになり、RealmをAPサーバで管理しなくても良くなった
 
 # 用語
 * Principal：認証できたユーザー情報を保持しているオブジェクト。認証できていないとNULL
-* Role：ユーザーの権限（e.g. システム管理者、参照者など）
+* Role：ユーザーの権限。Groupと呼ばれることもある（e.g. システム管理者、参照者など）
 * Realm：ユーザー情報と権限を管理しているデータソース（e.e. LDAP, DB, プロパティファイルなど）
 
-security-constraint
+# PrincipalとRole
+web.xmlで行う
 
-login-config
+## security-constraint
+### web-resource-collection
+アクセス制限対象のWebページを決める
+※ログインページ以外を設定する
 
-security-role
+### auth-constraint
+アクセスを許可する権限を決める
 
+### user-data-constraint
+許可する通信のセキュリティの度合いを決める
+* NONE：どれでもOK
+* INTEGRAL：改竄できない通信ならOK
+* CONFIDENTIAL：暗号化されている通信ならOK
+
+## login-config
+どの認証をするか決める（e.g. Basic認証／フォーム認証など）
+
+## security-role
+セキュリティ対象の権限を決める
+
+### 例
 ```xml
 <security-constraint>
     <web-resource-collection>
