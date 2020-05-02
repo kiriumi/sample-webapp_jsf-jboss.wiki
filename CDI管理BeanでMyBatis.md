@@ -36,3 +36,5 @@ public class SqlSessionProducer {
 ```
 ### 参考
 [CDIとMyBATIS3.1を組み合わせる](http://n-agetsuma.hatenablog.com/entry/2013/01/13/151303)
+
+[公式](https://mybatis.org/cdi/getting-started.html)
