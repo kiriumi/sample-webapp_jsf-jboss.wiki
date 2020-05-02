@@ -23,13 +23,14 @@ wsimport http://localhost:8081/soap/user?wsdl
 ## SOAPクライアント
 1. wsimportコマンドで、SOAPのクライアントクラスを生成する
 1. SOAPのクライアントクラスをJarにする
-1. SOAPクライアント用のJavaアプリケーションにビルドパスを通し、実行する
-
-SOAP用のサーバを公開
-※Webアプリケーションとは異なるポートで公開が必要
+1. 上記JarをSOAPクライアント用のJavaアプリケーションにビルドパスを通し、実行する
 
 ## デメリット
-* 起動したSOAPサーバは、Webアプリケーションが動作するサーバと異なるため、WebアプリケーションのCDI管理Beanを注入できない
+* CDIができない（＝サーバ側でDBアクセスできない）
+* Endpointを改修するたびに、SOAPクライアントのクラスを生成し直す必要があり、手間
+
+# 注意点
+SOAPサーバは、Webアプリケーションとは異なるポートで公開が必要
 
 ### 参考
 * [Web Service – Web Service Client（JAX-WS）のサンプル作成](https://www.early2home.com/blog/programming/java/post-590.html)
