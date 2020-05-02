@@ -6,31 +6,79 @@ JavaEEのCDIを使い、MyBatisでDBアクセスを行う
 ##
 
 ```java
-@Singleton
-@Startup
+@ApplicationScoped
+@Slf4j
 public class SqlSessionProducer {
 
-	@Produces
-	public SqlSession openSession() {
-	    
-	    SqlSessionFactory defaultSqlSessionFactory = null;
-	    
-	       try (InputStream inpusStream = Resources.getResourceAsStream("mybatis-config.xml")) {
+    private static String MYBATIS_CONFIG_PATH = "mybatis/mybatis-config.xml";
 
-	            SqlSessionFactoryBuilder builder = new SqlSessionFactoryBuilder();
-	            defaultSqlSessionFactory = builder.build(inpusStream);  // デフォルトのenvironmentを読み込む
+    private final Map<String, SqlSessionFactory> sqlSessionFactoryCash = new HashMap<>();
 
-	        } catch (IOException e) {
-	            System.out.println(e);
+    private enum Environment {
+        postgres, sqlite,
+    }
 
-	        }
-	    
-		return defaultSqlSessionFactory.openSession();
-	}
+    @PostConstruct
+    public void init() {
+        Arrays.asList(Environment.values())
+                .forEach(environment -> loadSessionSqlFactory(environment.name()));
+    }
 
-	public void closeSession(@Disposes SqlSession sqlSession) {
-		sqlSession.close();
-	}
+    @Produces
+    @RequestScoped // 接続プールが満杯になるのを防止するため、リクエストごとにオープン・クローズする
+    public SqlSession openSession() {
+        return sqlSessionFactoryCash.get(Environment.postgres.name()).openSession();
+    }
+
+    @Produces
+    @RequestScoped
+    @SqliteQualifier
+    public SqlSession openSqliteSession() {
+        return sqlSessionFactoryCash.get(Environment.sqlite.name()).openSession();
+    }
+
+    public void closeSession(@Disposes final SqlSession sqlSession) {
+        sqlSession.close();
+    }
+
+    public void closeSqliteSession(@Disposes @SqliteQualifier final SqlSession sqlSession) {
+        sqlSession.close();
+    }
+
+    private void loadSessionSqlFactory(final String environment) {
+
+        SqlSessionFactory sqlSessionFactory = null;
+
+        try (InputStream inputStream = Resources.getResourceAsStream(MYBATIS_CONFIG_PATH)) {
+
+            SqlSessionFactoryBuilder builder = new SqlSessionFactoryBuilder();
+            sqlSessionFactory = builder.build(inputStream, environment);
+            sqlSessionFactoryCash.put(environment, sqlSessionFactory);
+
+        } catch (IOException e) {
+            log.error(e.getMessage(), e);
+        }
+    }
+
+}
+```
+```java
+public class UserService {
+
+    @Inject
+    private SqlSession sqlSession;
+
+    public User find(final String emailAddress, final String password) {
+
+        UserExample example = new UserExample();
+        example.createCriteria().andEmailaddressEqualTo(emailAddress);
+        example.createCriteria().andPasswordEqualTo(password);
+
+        UserMapper userMapper = sqlSession.getMapper(UserMapper.class);
+        List<User> users = userMapper.selectByExample(example);
+
+        return users.size() == 1 ? users.get(0) : null;
+    }
 
 }
 ```
