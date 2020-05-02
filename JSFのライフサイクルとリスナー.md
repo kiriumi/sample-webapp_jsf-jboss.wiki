@@ -68,4 +68,5 @@ public class InvokeApplicationLisener implements PhaseListener {
 
 ### 参照
 [【JavaEE】今からでも間にあうJSF入門](http://www.dcom-web.co.jp/technology/jsf1/)
+
 [JSF ライフサイクルはソース見るのが手っ取り早い](JSF ライフサイクルはソース見るのが手っ取り早い)
