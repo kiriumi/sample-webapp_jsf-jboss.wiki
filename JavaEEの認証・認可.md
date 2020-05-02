@@ -68,10 +68,12 @@ web.xmlで行う
 ## 2種類のセキュリティ
 ### Elytron
 主流の方法（メリットはまだ調べてない）
+
 [Configure an Elytron JDBC Realm on WildFly](http://www.mastertheboss.com/jboss-server/jboss-security/configure-an-elytron-jdbc-realm-on-wildfly-11)
 
 ### Legacy
 従来の方法
+
 [JBoss Community Archive](https://developer.jboss.org/thread/239020)
 
 ### 参考
