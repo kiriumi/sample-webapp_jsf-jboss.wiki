@@ -12,3 +12,5 @@ e.g. LDAP／DB／SSOなど
 
 ### 参考
 [Java EE Security APIが街にやってきた！](https://qiita.com/koduki/items/9fc33775f4684bfc3d35)
+
+[サンプル](https://github.com/rieckpil/blog-tutorials/tree/master/jsf-simple-login-with-java-ee-security-api)
