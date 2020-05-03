@@ -8,10 +8,12 @@
 ## wsinpourtコマンド
 * Java標準のコマンドの１つ（{JAVA_HOME}/binにある)
 * 引数にSOAP通信を受け付けているURLを指定することで、SOAPのクライアントクラスを自動生成してくれる
+* keepオプション：Javaソースファイルも生成してくれる
+* pオプション：SOAPのクライアントのクラスのパッケージを指定する
 
 ### 例
 ```bash
-wsimport http://localhost:8081/soap/user?wsdl
+wsimport -keep -p jp.co.sample http://localhost:8081/soap/user?wsdl
 ```
 
 # 実装手順
