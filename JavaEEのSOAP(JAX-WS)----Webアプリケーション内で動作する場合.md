@@ -56,7 +56,7 @@ public class UserWebServiceImpl implements UserWebService {
 ```
 2. 以下をSOAPクライアントに提供する
 * Endpointインターフェース
-* ドメインクラス
+* Domainクラス
 
 ## SOAPクライアント
 1. Endpointインターフェースのプロキシを生成する
