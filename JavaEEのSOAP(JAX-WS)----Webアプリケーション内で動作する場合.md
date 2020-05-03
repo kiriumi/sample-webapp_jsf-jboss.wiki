@@ -94,6 +94,6 @@ public class SoapClient {
     }
 }
 ```
-### 参考
+# 参考
 * [Terasolna](https://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/SOAP.html)
 * [Cosminexus（Endpointプロキシの生成）](http://itdoc.hitachi.co.jp/manuals/link/cosmi_v0870/APWK/EU310040.HTM)
