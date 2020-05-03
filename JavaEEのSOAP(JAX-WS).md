@@ -5,7 +5,7 @@
 ## Publisher 
 * SOAPサーバを起動し、Endpointを公開するクラス
 
-## wsinpourtコマンド
+## wsimport コマンド
 * Java標準のコマンドの１つ（{JAVA_HOME}/binにある)
 * 引数にSOAP通信を受け付けているURLを指定することで、SOAPのクライアントクラスを自動生成してくれる
 * keepオプション：Javaソースファイルも生成してくれる
