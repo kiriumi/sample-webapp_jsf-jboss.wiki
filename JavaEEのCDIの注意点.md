@@ -1,0 +1,1 @@
+* Securityアノテーション（@RolesAllowedなど）はEJBのみ動作する
