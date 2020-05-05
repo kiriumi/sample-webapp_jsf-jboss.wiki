@@ -19,6 +19,7 @@ e.g. LDAP／DB／SSOなど
 * Requestだと正規表現で、正常に判断してくれる
 
 ### 参考
-[Java EE Security APIが街にやってきた！](https://qiita.com/koduki/items/9fc33775f4684bfc3d35)
-
-[サンプル](https://github.com/rieckpil/blog-tutorials/tree/master/jsf-simple-login-with-java-ee-security-api)
+* [Java EE Security APIが街にやってきた！](https://qiita.com/koduki/items/9fc33775f4684bfc3d35)
+* [サンプル](https://github.com/rieckpil/blog-tutorials/tree/master/jsf-simple-login-with-java-ee-security-api)
+* [サンプル](https://github.com/hantsy/javaee8-by-example-gitbook/blob/master/security-auth.md)
+* [glassfish](https://github.com/eclipse-ee4j/soteria/blob/master/impl/src/main/java/org/glassfish/soteria/mechanisms/CustomFormAuthenticationMechanism.java)
