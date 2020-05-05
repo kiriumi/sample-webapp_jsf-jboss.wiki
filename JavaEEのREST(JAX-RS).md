@@ -92,3 +92,5 @@ public class WebResourceSecurityFilter implements ContainerRequestFilter {
         requestContext.setSecurityContext(securityContext);
     }
 ```
+## 参考
+* [アノテーションでJAX-RSリソースへのアクセスを制限する](https://qiita.com/sengoku/items/742c09b68d155988a10f)
