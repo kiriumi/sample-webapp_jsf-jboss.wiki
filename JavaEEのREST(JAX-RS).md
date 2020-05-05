@@ -127,3 +127,6 @@ public class PingPongResource {
 	}
 }
 ```
+### 参考
+* [stack overflow](https://ja.stackoverflow.com/questions/20174/javax-annotation-security-rolesallowed%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9)
+* [JBoss Community Archive](https://developer.jboss.org/thread/248877) 
