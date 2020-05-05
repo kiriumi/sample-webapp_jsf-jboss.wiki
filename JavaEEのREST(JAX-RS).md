@@ -94,6 +94,7 @@ public class WebResourceSecurityFilter implements ContainerRequestFilter {
 ```
 ### 参考
 * [アノテーションでJAX-RSリソースへのアクセスを制限する](https://qiita.com/sengoku/items/742c09b68d155988a10f)
+*[Jersey REST API Security Example](https://howtodoinjava.com/jersey/jersey-rest-security/)
 
 ## 認可の実装
 ### 方式
