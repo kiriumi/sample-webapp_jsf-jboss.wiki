@@ -92,5 +92,37 @@ public class WebResourceSecurityFilter implements ContainerRequestFilter {
         requestContext.setSecurityContext(securityContext);
     }
 ```
-## 参考
+### 参考
 * [アノテーションでJAX-RSリソースへのアクセスを制限する](https://qiita.com/sengoku/items/742c09b68d155988a10f)
+
+## 認可の実装
+### 方式
+* JavaEEのセキュリティアノテーションを利用する
+
+### 実装手順
+1. web.xmlに、セキュリティアノテーションを利用できるようにするための設定をする
+1. 認可を行うクラス／メソッドにセキュリティアノテーションを付ける
+```xml
+<!-- RESTで認可処理を行う場合、必要 -->
+<context-param>
+    <param-name>resteasy.role.based.security</param-name>
+    <param-value>true</param-value>
+</context-param>
+```
+```java
+@Path("ping")
+@RolesAllowed({"admin", "user"})
+public class PingPongResource {
+
+	/**
+	 * 以下URLで実行される
+	 * http://localhost:8080/sample-webapp-jsf/webresources/ping
+	 * @return
+	 */
+	@GET
+        @RolesAllowed("admin")
+	public String pong() {
+		return "Pong";
+	}
+}
+```
