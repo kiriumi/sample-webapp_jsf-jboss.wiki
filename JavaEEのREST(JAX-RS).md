@@ -31,7 +31,7 @@ public class PingPongResource {
 ### 認証・認可の必要性
 #### 社外システム：不要
 * 誰もが利用する
-* 誰が利用して良い（公開してよい情報を返す）APIのみ公開する
+* 誰が利用しても良い（公開していい情報を返す）APIのみ公開する
 
 * 社内：必要
 #### 社内システム：必要
@@ -41,4 +41,54 @@ public class PingPongResource {
 
 ※APIを使って良い社内システムかどうかは、インフラがファイアウォールで設定
 
-## 認可
+## 認証の実装
+### 方式
+* リクエスト～API実行、の間にフィルターを作り、そこで認証を行う
+
+### 実装手順
+#### 認証を行うフィルタークラスを作る
+* ContainerRequestFilter（フィルターのインターフェース）をimplementsする
+* @Providerと@PreMatchingをクラスに付ける
+
+#### ContainerRequestFilter#filterを実装する
+* Basic認証を行う
+* SecurityContextにプリンシパルとロールを設定する
+```java
+@Provider
+@PreMatching
+@Priority(Priorities.AUTHENTICATION)
+public class WebResourceSecurityFilter implements ContainerRequestFilter {
+
+    @Override
+    public void filter(final ContainerRequestContext requestContext) throws IOException {
+
+        // Basic認証を行い、ユーザー名とロールを取得する（※過程は省略）
+        String name = "ユーザー名";
+        List<String> roles = Arrays.asList("admin", "user");
+
+        // SecurityContextにプリンシパルとロールを設定する
+        SecurityContext securityContext = new SecurityContext() {
+
+            @Override
+            public Principal getUserPrincipal() {
+                return new CallerPrincipal("ユーザー名");
+            }
+
+            @Override
+            public boolean isUserInRole(final String role) {
+                return roles.contains(role);
+            }
+
+            @Override
+            public boolean isSecure() {
+                return true;
+            }
+
+            @Override
+            public String getAuthenticationScheme() {
+                return "BASIC";
+            }
+
+        requestContext.setSecurityContext(securityContext);
+    }
+```
