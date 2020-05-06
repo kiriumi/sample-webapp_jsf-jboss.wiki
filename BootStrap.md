@@ -6,4 +6,5 @@
 * xl : Extra Large。大型ディスプレイ。1200px以上。
 
 # 参考
-[とほほのBootstrap 4入門](http://www.tohoho-web.com/bootstrap/index.html)
+* [Bootstrap4移行ガイド](https://cccabinet.jpn.org/bootstrap4/)
+* [とほほのBootstrap 4入門](http://www.tohoho-web.com/bootstrap/index.html)
