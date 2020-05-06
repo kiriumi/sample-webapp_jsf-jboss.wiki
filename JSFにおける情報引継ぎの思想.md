@@ -2,4 +2,8 @@
 Flashを使う
 
 ## 画面を跨いで情報を引き継ぎたい場合
-SessionScopedのBeanを使う
+* SessionScopedのBeanを使う
+* 初期表示でも、必ずSessionScopedのBeanを取得して、画面項目に表示する
+* 他の業務画面に行った時は、SessionScopedのBeanは放置で良い
+* 他の業務画面から戻ってきた時、そのまま使えば良い
+* 実際に登録に使ったら、初期化を行う
